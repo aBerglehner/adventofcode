@@ -124,7 +124,7 @@ part2 :: proc() {
 	arena_alloc := vmem.arena_allocator(&arena)
 	defer vmem.arena_destroy(&arena)
 
-	path := "./03/test"
+	path := "./03/input"
 	data, err := os.read_entire_file(path, arena_alloc)
 	if err != nil {
 		fmt.println("err reading file")
