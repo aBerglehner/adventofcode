@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 
-odin run ./02/ 
+odin build ./03 -out:debugExe -debug -o:none && ./debugExe
+# odin run ./03/ 
