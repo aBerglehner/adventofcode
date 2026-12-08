@@ -70,3 +70,7 @@ isSquare :: proc(points: [4]Pos) -> bool {
 	slice.sort(sites[:])
 	return sites[0] == sites[3] && sites[4] == sites[len(sites) - 1]
 }
+
+parseIntToString :: proc(n: int) -> string {
+	return fmt.tprintf("%d", n)
+}
