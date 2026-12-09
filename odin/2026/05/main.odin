@@ -138,7 +138,7 @@ part2 :: proc() {
 	arena_alloc := vmem.arena_allocator(&arena)
 	defer vmem.arena_destroy(&arena)
 
-	path := "./05/test"
+	path := "./05/input"
 	data, err := os.read_entire_file(path, arena_alloc)
 	if err != nil {
 		fmt.println("err reading file")
@@ -177,16 +177,14 @@ part2 :: proc() {
 
 }
 
-generate :: proc(ins: []string, current: ^[dynamic]string, max_depth: int, res: ^[dynamic]int) {
+generate :: proc(ins: []string, current: ^[dynamic]string, max_depth: int, res: ^map[int]bool) {
 	if len(current) > 0 {
 
 		curRes := 0
 		for v in current {
 			curRes += parseInsP2(curRes, v)
 		}
-		if !slice.contains(res[:], curRes) {
-			append(res, curRes)
-		}
+		res[curRes] = true
 
 	}
 
@@ -203,7 +201,7 @@ generate :: proc(ins: []string, current: ^[dynamic]string, max_depth: int, res: 
 
 generateCombinations :: proc(ins: []string, arena_alloc: mem.Allocator) {
 	current := make([dynamic]string)
-	res := make([dynamic]int, arena_alloc)
+	res := make(map[int]bool, arena_alloc)
 	defer delete(current)
 
 	generate(ins, &current, len(ins), &res)
