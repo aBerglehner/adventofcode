@@ -20,8 +20,8 @@ Vector2 :: struct {
 
 //$T/Some_Type	Polymorphic parameter constrained by a type pattern. $E is the type
 @(private)
-printMat :: proc(mat: $T/[][]$E) {
-	fmt.println("matrix: ")
+printMat :: proc(mat: $T/[][]$E, name := "matrix") {
+	fmt.printfln("%v: ", name)
 	for row in mat {
 		fmt.println(row)
 	}
@@ -29,8 +29,8 @@ printMat :: proc(mat: $T/[][]$E) {
 }
 
 @(private)
-printList :: proc(list: []$E) {
-	fmt.println("list: ")
+printList :: proc(list: []$E, name := "list") {
+	fmt.printfln("%v: ", name)
 	for row in list {
 		fmt.println(row)
 	}
@@ -38,8 +38,8 @@ printList :: proc(list: []$E) {
 }
 
 @(private)
-printMap :: proc(lookup: $T/map[$E]$F) {
-	fmt.println("map: ")
+printMap :: proc(lookup: $T/map[$E]$F, name := "map") {
+	fmt.printfln("%v: ", name)
 	for key, value in lookup {
 		fmt.printfln("key: %v value: %v", key, value)
 	}
